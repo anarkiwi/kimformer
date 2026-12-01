@@ -6,7 +6,7 @@ import pty
 import termios
 import threading
 
-from kimdos.sim import INPUT, MONITOR
+from kimulator.sim import INPUT, MONITOR
 from kimtape.tape import Tape
 from kimformer.sim import Machine
 

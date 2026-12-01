@@ -11,8 +11,8 @@ from pathlib import Path
 
 from tqdm import tqdm
 
-from kimdos.iec import Drive
-from kimdos.sim import CHAR_CYCLES, CYCLES, INPUT, Kim
+from kimulator.iec import Drive
+from kimulator.sim import CHAR_CYCLES, CYCLES, INPUT, Kim
 from kimformer import walk
 
 REPO = Path(__file__).resolve().parent.parent
