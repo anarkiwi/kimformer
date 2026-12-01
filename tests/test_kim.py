@@ -5,7 +5,7 @@ import io
 import pytest
 
 from kimdos.build import packaged
-from kimdos.sim import INPUT, MONITOR
+from kimulator.sim import INPUT, MONITOR
 from kimformer import prof, sim, walk
 from kimformer.sim import IMAGE, Machine
 from tests.conftest import REPO

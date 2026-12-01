@@ -11,7 +11,7 @@ of v4+ games; `make kim VT100=0` builds for a plain TTY.
 ## Build
 
 ```
-pip install -e ".[dev]"   # with kimdos from PyPI: its C library and simulator
+pip install -e ".[dev]"   # with kimdos from PyPI: its C library; the simulator is kimulator
 make kim         # build/kimformer.bin, .ptp (paper tape), .prg (SD card)
 make host        # build/zm, the same interpreter on the host
 make test coverage mos-check

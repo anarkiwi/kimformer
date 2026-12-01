@@ -4,8 +4,8 @@
 
 `cc`, `make`, Python 3.11+ and Docker (for the llvm-mos SDK image). KIMDOS
 comes from PyPI (`kimdos`): its llvm-mos C library (`python -m kimdos.clib`,
-copied to `build/kimdos-c` for the container), the KIM-1 simulator and the
-prebuilt shell images. Install it and the Python tooling with
+copied to `build/kimdos-c` for the container) and the
+prebuilt shell images; the KIM-1 simulator is `kimulator`. Install them and the Python tooling with
 
 ```
 pip install -e ".[dev]"

@@ -24,7 +24,7 @@ from pathlib import Path
 
 from tqdm import tqdm
 
-from kimdos.sim import INPUT
+from kimulator.sim import INPUT
 from kimformer import fixtures, walk
 from kimformer.sim import IMAGE, PAL2_RAM, REPO, Machine, ram_ranges
 
