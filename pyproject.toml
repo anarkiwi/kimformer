@@ -17,6 +17,7 @@ dev = [
     "black",
     "gcovr",
     "pylint",
+    "pysayme",
     "pytest",
     "pytest-cov",
     "pytest-xdist",
@@ -29,6 +30,10 @@ include = ["kimformer*"]
 addopts = "-n auto --cov=kimformer --cov-report=term-missing"
 testpaths = ["tests"]
 markers = ["zork: full games on the simulated KIM-1 (slow; deselect with -m 'not zork')"]
+
+[tool.pysayme]
+roots = ["kimformer", "tests"]
+behaviour = true
 
 [tool.black]
 line-length = 88

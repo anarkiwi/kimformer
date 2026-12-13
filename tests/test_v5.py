@@ -9,7 +9,7 @@ import pytest
 
 from kimformer import fixtures, walk
 from tests.conftest import REPO, text
-from tests.test_host import czech_body
+from tests.test_host import czech_body, demo_walkthrough
 
 LOH_WALK = REPO / "tests" / "stories" / "library_of_horror.walk"
 DFROTZ = os.environ.get("DFROTZ")
@@ -117,11 +117,7 @@ def test_v5_restore_v3_save(runner, probe, probe5):
 
 @pytest.mark.parametrize("args", [(), ("-p", 3)])
 def test_demo5_walkthrough(runner, demo5, args):
-    script = (REPO / "games" / "demo.walkthrough").read_text(encoding="ascii")
-    expect = (REPO / "games" / "demo.expect").read_text(encoding="ascii")
-    result = runner.run("-s", 5, *args, runner.add(demo5), stdin=script)
-    assert result.returncode == 0
-    assert walk.unmatched(expect.splitlines(), text(result).splitlines()) is None
+    demo_walkthrough(runner, demo5, *args)
 
 
 def loh_play(runner, loh, *args):
