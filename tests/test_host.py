@@ -406,10 +406,15 @@ def test_status_score(runner, zork, czech):
     assert b"    Flags on: NO status," not in out and b"\n    Flags on:" in out
 
 
-@pytest.mark.parametrize("args", [(), ("-p", 3)])
-def test_demo_walkthrough(runner, demo, args):
+def demo_walkthrough(runner, story, *args):
+    """Play games/demo.walkthrough; every line of games/demo.expect appears."""
     script = (REPO / "games" / "demo.walkthrough").read_text(encoding="ascii")
     expect = (REPO / "games" / "demo.expect").read_text(encoding="ascii")
-    result = runner.run("-s", 5, *args, runner.add(demo), stdin=script)
+    result = runner.run("-s", 5, *args, runner.add(story), stdin=script)
     assert result.returncode == 0
     assert walk.unmatched(expect.splitlines(), text(result).splitlines()) is None
+
+
+@pytest.mark.parametrize("args", [(), ("-p", 3)])
+def test_demo_walkthrough(runner, demo, args):
+    demo_walkthrough(runner, demo, *args)
