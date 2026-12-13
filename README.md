@@ -8,6 +8,33 @@ an sd2iec attached through the
 Needs a VT100/ANSI terminal (80x24) for the status line and the upper window
 of v4+ games; `make kim VT100=0` builds for a plain TTY.
 
+## Quick start
+
+A blank SD card in a uIEC/SD or SD2IEC on the KIMDOS adapter, a PC on the
+KIM-1's TTY port and your own `.z3` files (e.g. `zork1.z3`) in the current
+directory; everything but the format goes over the serial line:
+
+```sh
+# 1. the tools: kimdos, with kimtape
+pip install kimdos
+# 2. on the PC, with the card in a reader: FAT32, then into the uIEC/SD
+sudo mkfs.vfat -F 32 /dev/sdX1
+# 3. press RS on the KIM-1; this loads KIMDOS and starts remote mode
+kimdos remote --port /dev/ttyUSB0 --install status
+# 4. copy the stories under their own names (zork1.z3 becomes ZORK1.Z3)
+for f in *.z3; do kimdos remote --port /dev/ttyUSB0 put "$f" "$f" --replace; done
+# 5. check the card
+kimdos remote --port /dev/ttyUSB0 ls
+# 6. leave remote mode for the monitor and load kimformer at $2000
+kimdos remote --port /dev/ttyUSB0 quit
+kimtape load --port /dev/ttyUSB0 https://github.com/anarkiwi/kimformer/releases/latest/download/kimformer.ptp
+# 7. a terminal: type 2000, space, G, then a story's number and Enter (^] quits)
+kimtape term --port /dev/ttyUSB0
+```
+
+`tests/test_quickstart.py` runs these commands on the simulated board.
+[docs/usage.md](docs/usage.md#the-sd-card) has the card and its names.
+
 ## Build
 
 ```
