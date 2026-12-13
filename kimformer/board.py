@@ -48,21 +48,14 @@ class Session(Board):
         self.log = log
         self.vt100 = False
         self.status = []
-        self.starting = False
 
     def start(self, org):
-        """Run the image at org with kimdos's Board.start, leaving the menu for
-        the next wait_prompt to collect with the caller's timeout."""
-        self.starting = True
-        try:
-            super().start(org)
-        finally:
-            self.starting = False
+        """Run the image at org, leaving the menu for the next wait_prompt to
+        collect with the caller's timeout."""
+        self.go(org)
 
     def wait_prompt(self, timeout):
         """Collect output up to the next input prompt; returns it as text."""
-        if self.starting:
-            return ""
         deadline = time.monotonic() + timeout
         while True:
             text = normal(self.port.rx)
