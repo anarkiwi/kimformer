@@ -87,3 +87,19 @@ jobs:
       - uses: actions/checkout@v7
       - run: docker pull ghcr.io/anarkiwi/docker-mos-llvm-sdk:v23.1.0
       - run: make mos-check
+
+  demo:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/demo.yml
+    permissions:
+      contents: read
+
+  ci:
+    if: always()
+    needs: [lint, host, kim, mos-check, demo]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
