@@ -8,10 +8,11 @@ import threading
 
 from kimulator.sim import INPUT, MONITOR
 from kimtape.tape import Tape
+from retrochipmap import labels
 from kimformer.sim import Machine
 
 HEX = b"0123456789ABCDEF"
-EAL = 0x17F7
+EAL = labels("kim1", "ram")["EAL"][0]
 
 
 class FakeKim:

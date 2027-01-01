@@ -48,6 +48,7 @@ fixtures:
 	python3 -m kimformer.fixtures
 
 test: host cov
+	$(MAKE) -s kim1 KIM1_ARGS=--check
 	find $(BUILD)/cov -name '*.gcda' -delete
 	ZM=$(CURDIR)/$(BUILD)/cov/zm python3 -m pytest $(PYTEST_ARGS)
 
@@ -83,12 +84,19 @@ KIMDOS_C := $(BUILD)/kimdos-c
 KIM_SRC := $(CORE) src/kim/plat_kim.c $(KIMDOS_C)/kim1/crt.s \
     $(KIMDOS_C)/src/iec.s $(KIMDOS_C)/src/dos.c $(KIMDOS_C)/src/dir.c \
     $(KIMDOS_C)/src/con.s
-KIM_DEPS := $(KIM_SRC) $(HDRS) $(KIMDOS_C)/include/kimdos.h \
+KIM_DEPS := $(KIM_SRC) $(HDRS) src/kim/kim1.h \
+    $(KIMDOS_C)/include/kimdos.h $(KIMDOS_C)/include/kim1.inc \
     $(KIMDOS_C)/src/kdint.h $(KIMDOS_C)/kim1/link.ld
 KIM_MIN_PAGES ?= 96
 VT100 ?= 1
 JIFFY ?= 1
 KIMTAPE ?= kimtape
+
+# The KIM-1's addresses, from retrochipmap; KIM1_ARGS=--check compares them.
+.PHONY: kim1
+kim1:
+	python3 -m retrochipmap.export kim1 --format c USER_CLK64T=KIM_TIMER \
+	    --output src/kim/kim1.h $(KIM1_ARGS)
 
 kim: $(BUILD)/kimformer.bin $(BUILD)/kimformer.ptp $(BUILD)/kimformer.prg
 
