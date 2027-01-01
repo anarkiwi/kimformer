@@ -19,6 +19,7 @@ from kimdos.remote import Remote
 from kimtape.cli import build_parser as kimtape_parser
 from kimtape.tape import Tape
 from kimulator.sim import INPUT, MONITOR
+from retrochipmap import labels
 from kimformer.sim import Machine
 from tests.conftest import REPO
 
@@ -26,7 +27,7 @@ PORT = "/dev/ttyUSB0"
 RELEASE = "https://github.com/anarkiwi/kimformer/releases/latest/download/"
 PTP = REPO / "build" / "kimformer.ptp"
 TOOLS = ("pip", "sudo", "kimdos", "kimtape")
-CNTL30 = 0x17F2
+CNTL30 = labels("kim1", "ram")["CNTL30"][0]
 MENU = "1. DEMO.Z3\n2. ZORK1.Z3\nStory (Q quits): "
 
 

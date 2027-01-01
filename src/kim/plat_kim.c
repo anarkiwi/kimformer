@@ -6,15 +6,16 @@
 #include "../plat.h"
 #include "../vt100.h"
 #include "../zm.h"
+#include "kim1.h"
 #include "kimdos.h"
 
 #define CH_SAVE 1
 #define CH_STORY 2
 #define CH_RESTORE 3
-#define RIOT_TIMER (*(volatile uint8_t *)0x1706)
+#define RIOT_TIMER (*(volatile uint8_t *)KIM_TIMER)
 #define LOW_FIRST 0x04
 #define LOW_END 0x14
-#define IO_PAGE 0x17
+#define IO_PAGE (KIM_TIMER >> 8)
 
 extern char __kim_end[];
 

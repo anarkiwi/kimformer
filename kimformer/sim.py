@@ -9,6 +9,7 @@ import re
 import sys
 from pathlib import Path
 
+from retrochipmap import kim1
 from tqdm import tqdm
 
 from kimulator.iec import Drive
@@ -18,9 +19,10 @@ from kimformer import walk
 REPO = Path(__file__).resolve().parent.parent
 IMAGE = REPO / "build" / "kimformer.bin"
 ORG = 0x2000
-PAL2_RAM = ((0x0000, 0x13FF), (0x1700, 0x17FF), (0x2000, 0xFEFF))
+IO_PAGE = (kim1.USER_PAD, kim1.USER_PAD | 0xFF)
+PAL2_RAM = ((0x0000, 0x13FF), IO_PAGE, (0x2000, 0xFEFF))
 MONITOR_ZP = range(0xEF, 0x100)
-RIOT_TIMER = 0x1706
+RIOT_TIMER = kim1.USER_CLK64T
 CHUNK = 1_000_000
 VT_STATUS = re.compile("\x1b7\x1b\\[1;1H\x1b\\[7m(.*?)\x1b\\[0m\x1b8", re.S)
 VT_CSI = re.compile("\x1b\\[[0-9;]*[A-Za-z]")
@@ -186,7 +188,7 @@ def play(machine, lines, write, report=None):
 
 def ram_ranges(text):
     """'0000-03FF,2000-A9FF' as ((0, 0x3FF), (0x2000, 0xA9FF)); I/O is added."""
-    out = [(0x1700, 0x17FF)]
+    out = [IO_PAGE]
     for part in text.split(","):
         lo, hi = (int(v, 16) for v in part.split("-"))
         out.append((lo, hi))

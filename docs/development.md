@@ -20,6 +20,7 @@ pip install -e ".[dev]"
 | `make fixtures` | download and verify Zork I, CZECH and Inform 6; build CZECH for v3 |
 | `make test` | pytest (`-n auto`) against `build/cov/zm`; `PYTEST_ARGS` passes options |
 | `make coverage` | gcovr summary of the C sources; fails under 85% |
+| `make kim1` | `src/kim/kim1.h`, the KIM-1's addresses, from retrochipmap; `make test` checks it |
 | `make kim` | the KIM-1 image: `build/kimformer.{bin,elf,map,sym,ptp,prg}`; `VT100=0` for a plain TTY |
 | `make mos-check` | links the core with `src/stub/` for the 6502 (`MOS_CFLAGS`), prints sizes, fails above `MOS_TEXT_MAX` |
 | `make bench` | interpreter cycles per Zork I move on the simulated KIM-1 (after `make kim`) |

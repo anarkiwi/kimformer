@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kimformer"
-version = "0.2.0"
+version = "0.2.1"
 description = "Z-machine (versions 3, 4, 5 and 8) for the KIM-1, PAL-II and replicas"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
 authors = [{ name = "anarkiwi" }]
-dependencies = ["kimdos>=0.4.1", "kimulator>=0.3.0", "kimtape>=0.3.0", "tqdm"]
+dependencies = ["kimdos>=0.6.0", "kimulator>=0.3.0", "kimtape>=0.3.0", "retrochipmap>=0.2.0", "tqdm"]
 
 [project.optional-dependencies]
 dev = [
